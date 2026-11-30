@@ -33,6 +33,34 @@ function Invoke-DotNet {
     }
 }
 
+function Get-ProjectVersion {
+    param (
+        [Parameter(Mandatory)]
+        [string]
+        $ProjectPath,
+
+        [string]
+        $TargetFramework
+    )
+
+    $arguments = @('msbuild', $ProjectPath, '-nologo', '-getProperty:Version')
+    if ($TargetFramework) {
+        $arguments += "-p:TargetFramework=$TargetFramework"
+    }
+
+    $output = & dotnet @arguments
+    if ($LASTEXITCODE -ne 0) {
+        throw "Failed to read Version from $ProjectPath ($LASTEXITCODE)."
+    }
+
+    $version = ($output -join "`n").Trim()
+    if ([string]::IsNullOrWhiteSpace($version)) {
+        throw "Version property is empty in $ProjectPath."
+    }
+
+    return $version
+}
+
 $repoRoot = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
 if (-not $BuildId) {
     $BuildId = [DateTime]::UtcNow.ToString('yyyyMMdd-HHmmss') + '-' + [Guid]::NewGuid().ToString('N').Substring(0, 8)
@@ -160,11 +188,15 @@ $files = @(Get-ChildItem -LiteralPath $packageDir -File | Sort-Object Name | For
         sha256 = (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
     }
 })
-[xml]$props = Get-Content -LiteralPath (Join-Path $repoRoot 'Directory.Build.props') -Raw
+$extensionVersion = Get-ProjectVersion -ProjectPath $extensionProject -TargetFramework $tfm
+$serverVersion = Get-ProjectVersion -ProjectPath $serverProject
+if ($extensionVersion -cne $serverVersion) {
+    throw "Version mismatch: Extension ($extensionVersion) != Server ($serverVersion)."
+}
 $manifest = [ordered]@{
     schemaVersion = 1
     product = 'dnSpy.MCP'
-    version = [string]$props.Project.PropertyGroup.Version
+    version = $extensionVersion
     hostRuntime = $HostRuntime
     architecture = 'win-x64'
     server = 'dnSpy.MCP.Server.exe'

@@ -1,18 +1,12 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 	<PropertyGroup>
-		<TargetFrameworks>net10.0-windows;net48</TargetFrameworks>
-	  <LangVersion>10.0</LangVersion>
+	  <TargetFrameworks>net10.0-windows;net48</TargetFrameworks>
 	  <UseWPF>true</UseWPF>
 	  <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
-	  <ImplicitUsings>enable</ImplicitUsings>
-	  <Nullable>enable</Nullable>
 
 	  <AssemblyName>dnSpy.MCP.Extension.x</AssemblyName>
 	  <RootNamespace>dnSpy.MCP.Extension</RootNamespace>
-
-	  <DnSpyNet10Dir Condition="'$(DnSpyNet10Dir)' == ''">D:\Tools\dnSpyEx\bin</DnSpyNet10Dir>
-	  <DnSpyNet48Dir Condition="'$(DnSpyNet48Dir)' == ''">D:\Tools\dnSpyEx-NetFramework\bin</DnSpyNet48Dir>
-
+	  
 	  <DnSpyReferenceDir Condition="'$(TargetFramework)' == 'net10.0-windows'">$(DnSpyNet10Dir)</DnSpyReferenceDir>
 	  <DnSpyReferenceDir Condition="'$(TargetFramework)' == 'net48'">$(DnSpyNet48Dir)</DnSpyReferenceDir>
 	</PropertyGroup>

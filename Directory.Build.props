@@ -1,5 +1,15 @@
 <Project>
   <PropertyGroup>
     <Version>0.2.0</Version>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <!-- Default safe language version for projects targeting both net48 and netstandard2.0; 
+    for entirely new framework-based projects, this can be overridden to 'default' -->
+    <LangVersion>10.0</LangVersion>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <DnSpyNet10Dir Condition="'$(DnSpyNet10Dir)' == ''">D:\Tools\dnSpyEx\bin</DnSpyNet10Dir>
+    <DnSpyNet48Dir Condition="'$(DnSpyNet48Dir)' == ''">D:\Tools\dnSpyEx-NetFramework\bin</DnSpyNet48Dir>
   </PropertyGroup>
 </Project>
