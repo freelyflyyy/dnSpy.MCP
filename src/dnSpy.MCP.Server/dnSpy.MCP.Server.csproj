@@ -9,6 +9,7 @@
   <ItemGroup>
     <ProjectReference Include="..\dnSpy.MCP.Logging\dnSpy.MCP.Logging.csproj" />
     <ProjectReference Include="..\dnSpy.MCP.Protocol\dnSpy.MCP.Protocol.csproj" />
+    <ProjectReference Include="..\dnSpy.MCP.Scripting\dnSpy.MCP.Scripting.csproj" />
 
 	<PackageReference Include="ModelContextProtocol" Version="2.3.0" />
 	<PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.13" />
