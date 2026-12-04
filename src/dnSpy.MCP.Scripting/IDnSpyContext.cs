@@ -11,7 +11,7 @@ namespace dnSpy.MCP.Scripting {
     public interface IDnSpyContext {
         [ScriptApi(
             "Context",
-            "Access loaded documents, modules, types, methods, and open/close operations.",
+            "Access loaded documents, modules, types, and methods in the current workspace.",
             Returns = "IDocumentApi entry point.",
             Example = "return ctx.Documents.ListDocuments();")]
         IDocumentApi Documents { get; }

@@ -4,21 +4,6 @@ using dnSpy.MCP.Scripting.Models.Documents;
 namespace dnSpy.MCP.Scripting.Apis {
     /** Script API for managing loaded documents and inspecting their metadata. */
     public interface IDocumentApi {
-        [ScriptApi(
-            "Documents",
-            "Open a .NET assembly file into the dnSpy workspace. Idempotent if the file is already loaded.",
-            Returns = "OpenDocumentResult with Document and WasAlreadyOpen.",
-            Notes = "Pass an existing local file path. If already loaded, returns the existing DocumentId without duplicating it.",
-            Example = @"return ctx.Documents.Open(@""C:\path\Example.dll"");")]
-        OpenDocumentResult Open(string filePath, bool selectInTree = false);
-
-        [ScriptApi(
-            "Documents",
-            "Close a loaded document from the dnSpy workspace by DocumentId.",
-            Returns = "CloseDocumentResult with DocumentId and Closed.",
-            Notes = "Rejects closing a modified document unless force is true. Prefer leaving documents open if WasAlreadyOpen was true.",
-            Example = @"return ctx.Documents.Close(""doc-1"");")]
-        CloseDocumentResult Close(string documentId, bool force = false);
 
         [ScriptApi(
             "Documents",

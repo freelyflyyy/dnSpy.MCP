@@ -12,10 +12,13 @@ namespace dnSpy.MCP.Server.Tests {
 
             Assert.NotEmpty(entries);
             Assert.Contains(entries, e => e.Name == "ctx");
-            Assert.Contains(entries, e => e.Name == "ctx.Documents.Open");
-            Assert.Contains(entries, e => e.Name == "ctx.Documents.Close");
+            Assert.Contains(entries, e => e.Name == "ctx.Documents.ListDocuments");
+            Assert.Contains(entries, e => e.Name == "ctx.Documents.GetDocument");
             Assert.Contains(entries, e => e.Name == "ctx.Documents.ListMethods");
             Assert.Contains(entries, e => e.Name == "ctx.Decompiler.DecompileMethod");
+
+            Assert.DoesNotContain(entries, e => e.Name == "ctx.Documents.Open");
+            Assert.DoesNotContain(entries, e => e.Name == "ctx.Documents.Close");
 
             // Guard against missing metadata or examples when new scripting APIs are added.
             foreach (var entry in entries) {
@@ -30,14 +33,13 @@ namespace dnSpy.MCP.Server.Tests {
 
         /** Verifies that related DTO collection includes both direct and nested DTO schemas. */
         [Fact]
-        public void Build_IncludesNestedDtoSchemasForOpenDocument() {
+        public void Build_IncludesNestedDtoSchemasForListDocuments() {
             var entries = ScriptApiCatalogBuilder.Build();
-            var openEntry = Assert.Single(entries, e => e.Name == "ctx.Documents.Open");
+            var listEntry = Assert.Single(entries, e => e.Name == "ctx.Documents.ListDocuments");
 
-            Assert.Contains(openEntry.RelatedTypes, dto => dto.TypeName == "OpenDocumentResult");
-            Assert.Contains(openEntry.RelatedTypes, dto => dto.TypeName == "DocumentSummary");
+            Assert.Contains(listEntry.RelatedTypes, dto => dto.TypeName == "DocumentSummary");
 
-            var moduleDto = Assert.Single(openEntry.RelatedTypes, dto => dto.TypeName == "ModuleSummary");
+            var moduleDto = Assert.Single(listEntry.RelatedTypes, dto => dto.TypeName == "ModuleSummary");
             Assert.Contains(moduleDto.Fields, f => f.Name == "ModuleId" && f.Type == "string");
             Assert.Contains(moduleDto.Fields, f => f.Name == "Mvid" && f.Type == "string");
         }
@@ -51,8 +53,8 @@ namespace dnSpy.MCP.Server.Tests {
             var entry = Assert.Single(exact);
             Assert.Equal("ctx.Documents.ListMethods", entry.Name);
 
-            var byDtoField = catalog.Search("WasAlreadyOpen", limit: 5);
-            Assert.Contains(byDtoField, e => e.Name == "ctx.Documents.Open");
+            var byDtoField = catalog.Search("IsAutoLoaded", limit: 5);
+            Assert.Contains(byDtoField, e => e.Name == "ctx.Documents.ListDocuments");
         }
 
         /** Verifies case-insensitive category filtering when browsing catalog entries. */
