@@ -7,6 +7,7 @@
 [![Language](https://img.shields.io/badge/Language-C%23-239120?style=flat-square&logo=csharp)](https://learn.microsoft.com/en-us/dotnet/csharp/)
 [![Protocol](https://img.shields.io/badge/MCP-Code%20Mode-black?style=flat-square)](https://modelcontextprotocol.io/)
 [![License](https://img.shields.io/badge/License-GPLv3-blue?style=flat-square)](LICENSE.txt)
+[![Glama](https://img.shields.io/badge/Glama-MCP%20Server-black?style=flat-square)](https://glama.ai/mcp/servers/freelyflyyy/dnSpy.MCP)
 
 [**English**](README.md) | [简体中文](README_CN.md)
 
