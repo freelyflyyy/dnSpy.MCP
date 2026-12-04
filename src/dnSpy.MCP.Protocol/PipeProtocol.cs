@@ -2,9 +2,7 @@
 
 namespace dnSpy.MCP.Protocol {
     public static class PipeProtocol {
-        public const int Version = 1;
-        public const string Hello = "hello";
-        public const string Execute = "execute";
+        public const int Version = 2;
         public const int MaxRequestSize = 256 * 1024; // 256 KiB
         public const int MaxResponseSize = 4 * 1024 * 1024; // 4 MiB
         public const string PipeNamePrefix = "dnSpy-Mcp-";
@@ -33,7 +31,7 @@ namespace dnSpy.MCP.Protocol {
             var length = BinaryPrimitives.ReadInt32LittleEndian(header);
             if (length <= 0 || length > maxSize) {
                 throw new InvalidDataException(
-                    $"Request size must be between 1 byte and {maxSize} bytes.");
+                    $"Message size must be between 1 byte and {maxSize} bytes.");
             }
 
             var payload = new byte[length];
