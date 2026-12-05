@@ -18,6 +18,10 @@ namespace dnSpy.MCP.Protocol {
         }
 
         public static async Task<byte[]> ReadMessageAsync(Stream stream, int maxSize, CancellationToken cancellationToken = default) {
+            if (stream is null) {
+                throw new ArgumentNullException(nameof(stream));
+            }
+
             if (maxSize <= 0) {
                 throw new ArgumentOutOfRangeException(
                     nameof(maxSize),
@@ -26,7 +30,7 @@ namespace dnSpy.MCP.Protocol {
             }
 
             var header = new byte[4];
-            await ReadExactlyAsync(stream, header, cancellationToken);
+            await ReadExactlyAsync(stream, header, cancellationToken).ConfigureAwait(false);
 
             var length = BinaryPrimitives.ReadInt32LittleEndian(header);
             if (length <= 0 || length > maxSize) {
@@ -35,7 +39,7 @@ namespace dnSpy.MCP.Protocol {
             }
 
             var payload = new byte[length];
-            await ReadExactlyAsync(stream, payload, cancellationToken);
+            await ReadExactlyAsync(stream, payload, cancellationToken).ConfigureAwait(false);
 
             return payload;
         }
@@ -45,6 +49,10 @@ namespace dnSpy.MCP.Protocol {
             byte[] payload,
             int maxSize,
             CancellationToken cancellationToken = default){
+
+            if (stream is null) {
+                throw new ArgumentNullException(nameof(stream));
+            }
 
             if (maxSize <= 0) {
                 throw new ArgumentOutOfRangeException(

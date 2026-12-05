@@ -3,9 +3,9 @@
         public string Code { get; }
         public string Message { get; }
 
-        public PipeError(string Code, string Message) {
-            this.Code = Code ?? String.Empty;
-            this.Message = Message ?? String.Empty;
+        public PipeError(string? Code, string? Message) {
+            this.Code = Code ?? string.Empty;
+            this.Message = Message ?? string.Empty;
         }
     }
 }

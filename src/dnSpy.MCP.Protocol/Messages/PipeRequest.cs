@@ -10,21 +10,22 @@
             int ProtocolVersion,
             Guid RequestId,
             Guid? TargetInstanceId,
-            string Command,
+            string? Command,
             string? PayloadJson = null) {
             this.ProtocolVersion = ProtocolVersion;
             this.RequestId = RequestId;
             this.TargetInstanceId = TargetInstanceId;
-            this.Command = Command ?? String.Empty;
+            this.Command = Command ?? string.Empty;
             this.PayloadJson = PayloadJson;
         }
 
         public static PipeRequest Create(
             string command,
-            Guid? targetInstanceId,
+            Guid? targetInstanceId = null,
             string? payloadJson = null) {
-            if(string.IsNullOrWhiteSpace(command))
+            if (string.IsNullOrWhiteSpace(command)) {
                 throw new ArgumentException("Command cannot be null or whitespace.", nameof(command));
+            }
 
             return new PipeRequest(
                 PipeProtocol.Version,
