@@ -5,7 +5,11 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<PackageReference Include="System.Memory" Version="4.6.3"/>
+		<PackageReference Include="System.Memory" Version="4.6.3" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <ProjectReference Include="..\dnSpy.MCP.Domain\dnSpy.MCP.Domain.csproj" />
 	</ItemGroup>
 
 </Project>
