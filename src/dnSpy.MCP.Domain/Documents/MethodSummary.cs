@@ -1,4 +1,4 @@
-namespace dnSpy.MCP.Scripting.Models.Documents {
+namespace dnSpy.MCP.Domain.Documents {
     /** Summary of a method declared on a managed type. */
     public sealed class MethodSummary {
         public string ModuleId { get; }
@@ -10,15 +10,15 @@ namespace dnSpy.MCP.Scripting.Models.Documents {
         public bool HasBody { get; }
 
         public MethodSummary(
-            string ModuleId,
+            string? ModuleId,
             uint Token,
-            string Name,
-            string Signature,
+            string? Name,
+            string? Signature,
             bool HasBody) {
-            this.ModuleId = ModuleId ?? throw new ArgumentNullException(nameof(ModuleId));
+            this.ModuleId = ModuleId ?? string.Empty;
             this.Token = Token;
-            this.Name = Name ?? throw new ArgumentNullException(nameof(Name));
-            this.Signature = Signature ?? throw new ArgumentNullException(nameof(Signature));
+            this.Name = Name ?? string.Empty;
+            this.Signature = Signature ?? string.Empty;
             this.HasBody = HasBody;
         }
     }

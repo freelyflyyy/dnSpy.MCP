@@ -1,9 +1,11 @@
-﻿using System.Reflection;
+﻿using dnSpy.MCP.Domain.Documents;
+using System.Reflection;
 
 namespace dnSpy.MCP.Scripting.Metadata {
     /** Builds the scripting API catalog by reflecting over IDnSpyContext and ScriptApiAttribute. */
     public static class ScriptApiCatalogBuilder {
         private static readonly Assembly ScriptingAssembly = typeof(IDnSpyContext).Assembly;
+        private static readonly Assembly DomainAssembly = typeof(DocumentSummary).Assembly;
 
         /**
          * Builds all catalog entries rooted at the specified global context identifier.
@@ -154,7 +156,8 @@ namespace dnSpy.MCP.Scripting.Metadata {
                 }
             }
             // Only accept concrete DTO classes owned by this assembly (filters out BCL types and interfaces).
-            if(type.Assembly == ScriptingAssembly && type.IsClass && !type.IsAbstract && !type.IsInterface) {
+            if ((type.Assembly == DomainAssembly || type.Assembly == ScriptingAssembly)
+                && type.IsClass && !type.IsAbstract && !type.IsInterface) {
                 queue.Enqueue(type);
             }
         }

@@ -1,4 +1,4 @@
-namespace dnSpy.MCP.Scripting.Models.Documents {
+namespace dnSpy.MCP.Domain.Documents {
     /** Summary of a top-level .NET document loaded in the dnSpy workspace. */
     public sealed class DocumentSummary {
         public string DocumentId { get; }
@@ -11,13 +11,13 @@ namespace dnSpy.MCP.Scripting.Models.Documents {
         public ModuleSummary[] Modules { get; }
 
         public DocumentSummary(
-            string DocumentId,
-            string FilePath,
-            string AssemblyFullName,
+            string? DocumentId,
+            string? FilePath,
+            string? AssemblyFullName,
             bool IsAutoLoaded,
             bool IsModified,
-            ModuleSummary[] Modules) {
-            this.DocumentId = DocumentId ?? throw new ArgumentNullException(nameof(DocumentId));
+            ModuleSummary[]? Modules) {
+            this.DocumentId = DocumentId ?? string.Empty;
             this.FilePath = FilePath ?? string.Empty;
             this.AssemblyFullName = AssemblyFullName ?? string.Empty;
             this.IsAutoLoaded = IsAutoLoaded;

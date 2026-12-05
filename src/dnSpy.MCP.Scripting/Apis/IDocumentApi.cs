@@ -1,5 +1,5 @@
 ﻿using dnSpy.MCP.Scripting.Metadata;
-using dnSpy.MCP.Scripting.Models.Documents;
+using dnSpy.MCP.Domain.Documents;
 
 namespace dnSpy.MCP.Scripting.Apis {
     /** Script API for managing loaded documents and inspecting their metadata. */

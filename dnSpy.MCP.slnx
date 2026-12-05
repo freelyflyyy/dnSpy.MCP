@@ -3,6 +3,7 @@
     <Project Path="tests/dnSpy.MCP.Server.Tests/dnSpy.MCP.Server.Tests.csproj" />
   </Folder>
   <Folder Name="/src/">
+    <Project Path="src/dnSpy.MCP.Domain/dnSpy.MCP.Domain.csproj" Id="05e490a1-e112-420e-8e8f-ec3d47817f6b" />
     <Project Path="src/dnSpy.MCP.Extension/dnSpy.MCP.Extension.csproj" />
     <Project Path="src/dnSpy.MCP.Logging/dnSpy.MCP.Logging.csproj" Id="831fa056-2355-477c-95a1-9c415ae27961" />
     <Project Path="src/dnSpy.MCP.Protocol/dnSpy.MCP.Protocol.csproj" Id="d13e012f-24d7-484a-a85e-039f38ba4885" />
