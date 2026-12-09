@@ -1,8 +1,8 @@
 ﻿using dnSpy.MCP.Domain.Documents;
 
 namespace dnSpy.MCP.Protocol.Payloads.Host {
-    public sealed class WorkspaceSummary {
-        public static WorkspaceSummary Empty { get; } = new WorkspaceSummary(
+    public sealed class WorkspaceInfo {
+        public static WorkspaceInfo Empty { get; } = new WorkspaceInfo(
             TotalDocumentCount: 0,
             UserDocumentCount: 0,
             ModifiedDocumentCount: 0,
@@ -17,13 +17,14 @@ namespace dnSpy.MCP.Protocol.Payloads.Host {
         public DocumentSummary[] Documents { get; }
         public bool IsTruncated { get; }
 
-        public WorkspaceSummary(
+        public WorkspaceInfo(
             int TotalDocumentCount,
             int UserDocumentCount,
             int ModifiedDocumentCount,
             string? ActiveDocumentName,
             DocumentSummary[]? Documents,
             bool IsTruncated) {
+
             this.TotalDocumentCount = TotalDocumentCount;
             this.UserDocumentCount = UserDocumentCount;
             this.ModifiedDocumentCount = ModifiedDocumentCount;
