@@ -2,7 +2,7 @@
     public sealed class ExecuteScriptError {
         public string Code { get; }
         public string Message { get; }
-        public string[]? Diagnostics { get; }
+        public string[] Diagnostics { get; }
 
         public ExecuteScriptError(
             string? Code,

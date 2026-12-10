@@ -1,5 +1,6 @@
 <Solution>
   <Folder Name="/tests/">
+    <Project Path="tests/dnSpy.MCP.Protocol.Tests/dnSpy.MCP.Protocol.Tests.csproj" />
     <Project Path="tests/dnSpy.MCP.Server.Tests/dnSpy.MCP.Server.Tests.csproj" />
   </Folder>
   <Folder Name="/src/">
